@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle } from 'lucide-react';
 import { mockVmInstances } from '../data/mockData';
+import TypingEffect from '../components/effect';
 
 const PACKAGE_OPTIONS = [
   {
@@ -67,20 +68,20 @@ function VmNewRequest() {
     <div style={{ maxWidth: '800px' }}>
       <div className="page-header">
         <div className="page-header__content">
-          <h1 className="page-header__title" style={{ textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '1.25rem' }}>
-            REQUEST NEW COMPUTE INSTANCE
+          <h1 className="page-header__title" >
+            Request New Compute Instance
           </h1>
           <p className="page-header__description">
-            Fill out the form below to provision a virtual machine on Syntesa Cloud infrastructure
+            <TypingEffect text="Fill out the form below to provision a virtual machine on Syntesa Cloud infrastructure" speed={40} />
           </p>
         </div>
       </div>
 
       {submitted ? (
         <div className="card">
-          <div className="card__body" style={{ textAlign: 'center', padding: '64px 24px' }}>
+          <div className="card__body" >
             <CheckCircle size={56} style={{ color: 'var(--kb-success)', marginBottom: '16px' }} />
-            <h3 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
+            <h3 >
               Request Submitted Successfully
             </h3>
             <p style={{ color: 'var(--kb-text-secondary)', fontSize: '0.9rem' }}>
@@ -92,10 +93,10 @@ function VmNewRequest() {
         <div className="card">
           <form onSubmit={handleSubmit}>
             <div className="card__body">
-              {/* SSH Username Field */}
+            
               <div className="form-group">
-                <label className="kb-label" style={{ marginBottom: '6px', display: 'block' }}>
-                  DESIRED SSH USERNAME (SYSTEM USER)
+                <label className="form-label" htmlFor="sshUsername">
+                  Desired SSH Username (System User)
                 </label>
                 <input
                   className="form-input"
@@ -110,9 +111,8 @@ function VmNewRequest() {
                 </div>
               </div>
 
-              {/* Section 1: Resource Package */}
               <div style={{ marginBottom: '24px' }}>
-                <div className="kb-label" style={{ marginBottom: '12px' }}>SELECT RESOURCE PACKAGE</div>
+                <div className="form-label" >Select Resource Package</div>
                 <div className="vm-package-grid">
                   {PACKAGE_OPTIONS.map(pkg => {
                     const isSelected = selectedPackage === pkg.id;
@@ -147,10 +147,9 @@ function VmNewRequest() {
                 </div>
               </div>
 
-              {/* Section 2: OS Image */}
               <div className="form-group">
-                <label className="kb-label" style={{ marginBottom: '6px', display: 'block' }}>
-                  SISTEM OPERASI / OS IMAGE
+                <label className="form-label" >
+                  Sistem Operasi / OS Image
                 </label>
                 <select
                   className="form-select"
@@ -163,10 +162,9 @@ function VmNewRequest() {
                 </select>
               </div>
 
-              {/* Section 3: Justification */}
               <div className="form-group">
-                <label className="kb-label" style={{ marginBottom: '6px', display: 'block' }}>
-                  JUSTIFICATION / PURPOSE
+                <label className="form-label" >
+                  Justification / Purpose
                 </label>
                 <textarea
                   className="form-textarea"
@@ -184,10 +182,10 @@ function VmNewRequest() {
                 className="btn btn--secondary"
                 onClick={() => navigate(-1)}
               >
-                [ CANCEL ]
+                CANCEL
               </button>
-              <button type="submit" className="btn btn--primary" disabled={submitting || !sshUsername.trim() || !justification.trim()}>
-                {submitting ? 'SUBMITTING...' : '[ SUBMIT REQUEST ]'}
+              <button type="submit" className="btn btn--primary btn-hover-invert" disabled={submitting || !sshUsername.trim() || !justification.trim()}>
+                {submitting ? 'SUBMITTING...' : 'SUBMIT REQUEST '}
               </button>
             </div>
           </form>

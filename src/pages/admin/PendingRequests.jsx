@@ -4,6 +4,7 @@ import { Check, X, Clock, Inbox, Shield, Server } from 'lucide-react';
 import { mockRequests } from '../../data/mockData';
 import { useAuth } from '../../contexts/AuthContext';
 import Modal from '../../components/Modal';
+import TypingEffect from '../../components/effect';
 
 const fmt = (d) =>
   new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -49,9 +50,11 @@ function PendingRequests() {
       <div className="page-header">
         <div className="page-header__content">
           <h1 className="page-header__title">Pending Requests <span className="text-muted text-sm" style={{ fontWeight: 400 }}>({totalPending})</span></h1>
-          <p className="page-header__description">Review and manage incoming access requests</p>
+           <p className="page-header__description m-0">
+                  <TypingEffect text= "Review and manage incoming access requests" speed={40} />
+            </p>
         </div>
-      </div>
+      
 
       {alert && (
         <div className={`alert alert--${alert.type}`}>
@@ -71,6 +74,7 @@ function PendingRequests() {
             <option value="VM">VM</option>
           </select>
         </div>
+      </div>
       </div>
 
       <div className="card">
@@ -114,10 +118,10 @@ function PendingRequests() {
                     <td className="data-table__reason"><div className="data-table__reason-text">{req.reason}</div></td>
                     <td className="timestamp">{fmt(req.createdAt)}</td>
                     <td>
-                      <div className="data-table__actions">
-                        <button className="btn btn--success btn--sm" onClick={() => { setSelected(req); setModalType('approve'); }}><Check size={14} /> Approve</button>
-                        <button className="btn btn--danger btn--sm" onClick={() => { setSelected(req); setDenyNote(''); setModalType('deny'); }}><X size={14} /> Deny</button>
-                      </div>
+                    <div className="data-table__actions">
+                      <button className="btn btn--approve btn--sm" onClick={() => { setSelected(req); setModalType('approve'); }}> <Check size={14} /> Approve </button>
+                          <button className="btn btn--deny btn--sm" onClick={() => { setSelected(req); setDenyNote(''); setModalType('deny'); }}> <X size={14} /> Deny </button>
+                    </div>
                     </td>
                   </tr>
                 ))}

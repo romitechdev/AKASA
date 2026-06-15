@@ -4,6 +4,7 @@ import { Shield, Plus, Copy, Check, ExternalLink, Clock, CheckCircle, XCircle, K
 import { useAuth } from '../contexts/AuthContext';
 import { mockRequests } from '../data/mockData';
 import StatusBadge from '../components/StatusBadge';
+import TypingEffect from '../components/effect';
 
 function VpnRequestsPage() {
   const { user, isAdmin } = useAuth();
@@ -30,11 +31,13 @@ function VpnRequestsPage() {
       <div className="page-header">
         <div className="page-header__content">
           <h1 className="page-header__title">VPN Access</h1>
-          <p className="page-header__description">Manage your Netbird VPN access requests</p>
+          <p className="page-header__description m-0">
+            <TypingEffect text= "Manage your Netbird VPN access requests" speed={40} />
+            </p>
         </div>
-        <div className="page-header__actions">
-          <Link to="/vpn/new" className="btn btn--primary"><Plus size={16} /> New Request</Link>
-        </div>
+        <Link to="/vpn/new" className="btn btn--primary btn-hover-invert d-inline-flex align-items-center gap-2">
+            <Plus size={16} /> <span>New Request</span>
+        </Link>
       </div>
 
       {isAdmin && (

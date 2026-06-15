@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Shield, Info, CheckCircle } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import TypingEffect from '../components/effect';
 
 function VpnNewRequest() {
   const { user } = useAuth();
@@ -36,7 +37,9 @@ function VpnNewRequest() {
       <div className="page-header">
         <div className="page-header__content">
           <h1 className="page-header__title">New VPN Request</h1>
-          <p className="page-header__description">Request Netbird VPN access to Syntesa Cloud internal network</p>
+           <p className="page-header__description">
+              <TypingEffect text="Request Netbird VPN access to Syntesa Cloud internal network" speed={40} />
+           </p>
         </div>
       </div>
 
@@ -74,17 +77,17 @@ function VpnNewRequest() {
                 </div>
               </div>
 
-              <div className="alert alert--info">
+              <div className="alert alert--info ">
                 <span className="alert__icon"><Info size={16} /></span>
-                <div className="alert__content">
-                  Request will be reviewed by Syntesa Cloud admins. Once approved, your Netbird invitation link will appear in the VPN Access page.
+                <div className="alert__content fw-medium" >
+                   Request will be reviewed by Syntesa Cloud admins. Once approved, your Netbird invitation link will appear in the VPN Access page.
                 </div>
               </div>
             </div>
 
             <div className="card__footer">
               <Link to="/vpn" className="btn btn--secondary">Cancel</Link>
-              <button type="submit" className="btn btn--primary" disabled={submitting || submitted || !reason.trim()}>
+              <button type="submit" className="btn btn--primary btn-hover-invert d-inline-flex align-items-center gap-2" disabled={submitting || submitted || !reason.trim()}>
                 {submitting ? 'Submitting…' : 'Submit Request'}
               </button>
             </div>

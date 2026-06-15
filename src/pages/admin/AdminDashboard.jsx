@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FileText, Clock, CheckCircle, XCircle, Users, Check, X, Shield, Server } from 'lucide-react';
 import { mockUsers, mockRequests } from '../../data/mockData';
 import { useAuth } from '../../contexts/AuthContext';
 import StatusBadge from '../../components/StatusBadge';
 import Modal from '../../components/Modal';
+import TypingEffect from '../../components/effect';
 
 const fmt = (d) =>
   new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -37,12 +39,16 @@ function AdminDashboard() {
     close();
   };
 
+  const [hoverViewAll, setHoverViewAll] = useState(false);
+
   return (
     <>
       <div className="page-header">
         <div className="page-header__content">
           <h1 className="page-header__title">Admin Dashboard</h1>
-          <p className="page-header__description">Overview of requests and users</p>
+           <p className="page-header__description m-0">
+                <TypingEffect text= "Overview of requests and users" speed={40} />
+          </p>
         </div>
       </div>
 
@@ -61,8 +67,21 @@ function AdminDashboard() {
       <div className="card">
         <div className="card__header">
           <span className="card__title">Pending Requests</span>
-          <Link to="/admin/requests" className="btn btn--link" style={{ fontSize: 'var(--pf-t--global--font--size--sm)' }}>View all</Link>
+           <Link to="/admin/requests" 
+            className="btn btn--link fs-6 d-inline-flex align-items-center text-decoration-none"
+            onMouseEnter={() => setHoverViewAll(true)}
+            onMouseLeave={() => setHoverViewAll(false)}>  View all 
+         <ArrowRight  
+            size={12} 
+            className="d-inline-block align-middle" 
+            style={{
+            transition: 'transform 0.2s ease-in-out',
+            transform: hoverViewAll ? 'translateX(3px)' : 'translateX(0)'
+             }}
+          />  
+          </Link>
         </div>
+
         <div className="card__body--flush">
           <div className="data-table-wrapper">
             <table className="data-table">

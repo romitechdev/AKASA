@@ -4,6 +4,7 @@ import { mockUsers, mockRequests } from '../../data/mockData';
 import { useAuth } from '../../contexts/AuthContext';
 import RoleBadge from '../../components/RoleBadge';
 import Modal from '../../components/Modal';
+import TypingEffect from '../../components/effect';
 
 const fmt = (d) =>
   new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -39,14 +40,19 @@ function UserManagement() {
       <div className="page-header">
         <div className="page-header__content">
           <h1 className="page-header__title">User Management</h1>
-          <p className="page-header__description">Manage portal users and roles</p>
+           <p className="page-header__description m-0">
+              <TypingEffect text= "Manage portal users and roles" speed={40} />
+            </p>
         </div>
-      </div>
+      
 
+      <div className="page-header__actions">
       <div className="toolbar">
         <div className="toolbar__search">
           <input type="text" className="form-input" placeholder="Search users…" value={search} onChange={e => setSearch(e.target.value)} />
         </div>
+      </div>
+      </div>
       </div>
 
       <div className="card">

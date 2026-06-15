@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import TypingEffect from '../../components/effect';
 
 const MOCK_AUDIT_LOGS = [
   {
@@ -93,10 +94,12 @@ function AuditLogs() {
         <div className="page-header__content">
           <h1 className="page-header__title">Audit Logs</h1>
           <p className="page-header__description">
-            System-wide activity trail for all VM operations
+             <p className="page-header__description m-0">
+                <TypingEffect text= "System-wide activity trail for all VM operations" speed={40} />
+              </p>
           </p>
         </div>
-      </div>
+     
 
       <div className="toolbar">
         <input
@@ -105,6 +108,7 @@ function AuditLogs() {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
+      </div>
       </div>
 
       <div className="card">

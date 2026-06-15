@@ -1,11 +1,14 @@
+import { useState } from 'react'; 
 import { Link } from 'react-router-dom';
 import { FileText, CheckCircle, Clock, XCircle, Shield, Server, ArrowRight } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { mockRequests } from '../data/mockData';
 import StatusBadge from '../components/StatusBadge';
+import TypingEffect from '../components/effect';
 
-function Dashboard() {
+export default function Dashboard() {
   const { user, isAdmin } = useAuth();
+  const [hoverViewAll, setHoverViewAll] = useState(false);
 
   const userRequests = isAdmin
     ? mockRequests
@@ -27,10 +30,12 @@ function Dashboard() {
 
   return (
     <>
-      <div className="page-header">
+      <div className="page-header mb-4 pb-2 border-bottom">
         <div className="page-header__content">
-          <h1 className="page-header__title">Dashboard</h1>
-          <p className="page-header__description">Welcome back, {user?.name}</p>
+          <h1 className="page-header__title fs-1 fw-bold text-dark mb-1">Dashboard</h1>
+          <p className="page-header__description text-secondary m-0">
+            <TypingEffect text={`Welcome back, ${user?.name || 'User'}`} speed={40} />
+          </p> 
         </div>
       </div>
 
@@ -56,6 +61,7 @@ function Dashboard() {
             <div className="action-card__title">Request VPN Access</div>
             <div className="action-card__desc">Get a Netbird VPN invitation for internal access</div>
           </div>
+          <ArrowRight className="action-card__arrow" size={18} style={{ alignSelf: 'center', margin: '0 0 0 auto'}} />
         </Link>
         <Link to="/vm/new" className="action-card">
           <div className="action-card__icon action-card__icon--primary"><Server size={20} /></div>
@@ -63,15 +69,25 @@ function Dashboard() {
             <div className="action-card__title">Request Virtual Machine</div>
             <div className="action-card__desc">Provision a VM on Syntesa Cloud infrastructure</div>
           </div>
-          <ArrowRight size={18} style={{ color: 'var(--kb-text-muted)', alignSelf: 'center' }} />
+          <ArrowRight className="action-card__arrow" size={18} style={{ alignSelf: 'center', margin: '0 0 0 auto'}} />
         </Link>
       </div>
 
       <div className="card">
         <div className="card__header">
           <span className="card__title">Recent Requests</span>
-          <Link to="/vpn" className="btn btn--link" style={{ fontSize: '0.75rem' }}>
-            View all <ArrowRight size={12} />
+          <Link to="/vpn" 
+            className="btn btn--link fs-6 d-inline-flex align-items-center text-decoration-none"
+            onMouseEnter={() => setHoverViewAll(true)}
+            onMouseLeave={() => setHoverViewAll(false)}>  View all 
+         <ArrowRight  
+            size={12} 
+            className="d-inline-block align-middle" 
+            style={{
+            transition: 'transform 0.2s ease-in-out',
+            transform: hoverViewAll ? 'translateX(3px)' : 'translateX(0)'
+             }}
+          />  
           </Link>
         </div>
         <div className="card__body--flush">
@@ -112,5 +128,3 @@ function Dashboard() {
     </>
   );
 }
-
-export default Dashboard;

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Server, PowerOff, RotateCw, ShieldAlert } from 'lucide-react';
 import { mockVmInstances } from '../data/mockData';
+import TypingEffect from '../components/effect';
 
 function VmRequestPage() {
   const [vmInstances, setVmInstances] = useState(mockVmInstances);
@@ -35,17 +36,16 @@ function VmRequestPage() {
       <div className="page-header">
         <div className="page-header__content">
           <h1 className="page-header__title">Virtual Machines</h1>
-          <p className="page-header__description">
-            Manage and monitor your provisioned compute instances
-          </p>
+          <p className="page-header__description m-0">
+                <TypingEffect text= "Manage and monitor your provisioned compute instances" speed={40} />
+            </p>
         </div>
-        <Link to="/vm/new" className="btn btn--primary">
-          <Server size={16} />
-          New Request
+         <Link to="/vm/new" className="btn btn--primary btn-hover-invert d-inline-flex align-items-center gap-2">
+            <Server size={16} /> <span>New Request</span>
         </Link>
       </div>
 
-      <div className="stat-cards stat-cards--4">
+      <div className="stat-cards stat-cards--3">
         <div className="stat-card">
           <div className="stat-card__icon stat-card__icon--primary">
             <Server size={18} />
@@ -139,10 +139,10 @@ function VmRequestPage() {
                         </td>
                         <td className="cell-status">{statusBadge(vm.status)}</td>
                         <td>
-                          <div className="data-table__actions">
+                          <div className="data-table__actions ">
                             {vm.status === 'RUNNING' && (
                               <button
-                                className="action-btn"
+                                className="action-btn "
                                 onClick={() => handlePowerOff(vm.id)}
                                 title="Power Off"
                               >
@@ -150,8 +150,9 @@ function VmRequestPage() {
                                 POWER OFF
                               </button>
                             )}
+                            
                             <button
-                              className="action-btn"
+                              className="action-btn "
                               onClick={() => handleRestart(vm.id)}
                               title="Restart"
                             >
