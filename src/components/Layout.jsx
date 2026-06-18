@@ -33,6 +33,9 @@ function Layout() {
     } else if (path.startsWith('/vm/extend')) {
       crumbs.push({ label: 'Virtual Machines', path: '/vm' });
       crumbs.push({ label: 'Extend Instance', path: null });
+    } else if (path.startsWith('/vm/')) {
+      crumbs.push({ label: 'Virtual Machines', path: '/vm' });
+      crumbs.push({ label: 'VM Details', path: null });
     } else if (path.startsWith('/vm')) {
       crumbs.push({ label: 'Virtual Machines', path: '/vm' });
     } else if (path.startsWith('/admin/requests/')) {
@@ -40,9 +43,9 @@ function Layout() {
       crumbs.push({ label: 'Pending Requests', path: '/admin/requests' });
       crumbs.push({ label: 'Request Details', path: null });
       } else if (path.startsWith('/admin/requests')) {
-      crumbs.push({ label: 'Admin', path: '/admin' });
-      crumbs.push({ label: 'Pending Requests', path: null });
-      } else if (path.startsWith('/admin/users')) {
+        crumbs.push({ label: 'Admin', path: '/admin' });
+        crumbs.push({ label: 'Pending Requests', path: null });
+        } else if (path.startsWith('/admin/users')) {
         crumbs.push({ label: 'Admin', path: '/admin' });
         crumbs.push({ label: 'User Management', path: null });
       } else if (path.startsWith('/admin/audit-logs')) {

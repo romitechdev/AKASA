@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Shield, Server, Clock, User, Info, Lock, Check, X, Key, HardDrive } from 'lucide-react';
+import { ArrowLeft, Shield, Server, Clock, User, Info, Lock, Check, X, Key, HardDrive, Pencil } from 'lucide-react';
 import { mockRequests } from '../../data/mockData';
 import { useAuth } from '../../contexts/AuthContext';
 import Modal from '../../components/Modal';
@@ -13,6 +13,8 @@ const PKG_SPECS = {
   MEDIUM: '2 vCPU / 4 GB RAM / 20 GB SSD',
   LARGE: '4 vCPU / 8 GB RAM / 40 GB SSD',
 };
+
+const OS_OPTIONS = ['Ubuntu 24.04 LTS', 'Ubuntu 22.04 LTS', 'Debian 12', 'Debian 11', 'Alpine Linux', 'CentOS Stream 9'];
 
 function generateToken() {
   const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
@@ -36,8 +38,10 @@ function RequestDetailView() {
   const [requests, setRequests] = useState(mockRequests);
   const [modalType, setModalType] = useState(null);
   const [denyNote, setDenyNote] = useState('');
+  const [revisiNote, setRevisiNote] = useState('');
   const [generatedData, setGeneratedData] = useState(null);
   const [alert, setAlert] = useState(null);
+  const [revisiData, setRevisiData] = useState({ spec: '', os: '', sshUsername: '' });
 
   const request = requests.find((r) => r.id === id);
 
@@ -62,8 +66,7 @@ function RequestDetailView() {
     setRequests((prev) =>
       prev.map((r) =>
         r.id === request.id
-          ? { ...r, status: newStatus, reviewedBy: user.id, reviewedAt: now }
-          : r
+          ? { ...r, status: newStatus, reviewedBy: user.id, reviewedAt: now } : r
       )
     );
     setModalType(null);
@@ -85,6 +88,33 @@ function RequestDetailView() {
     flash(`${request.type} request from ${request.user.name} denied.`, 'warning');
   };
 
+  const handleRevisi = () => {
+    if (!request || !revisiData.spec) return;
+    const now = new Date().toISOString();
+    const params = generateVmParams();
+    setGeneratedData(params);
+    setRequests((prev) =>
+      prev.map((r) =>
+        r.id === request.id
+          ? {
+              ...r,
+              status: 'APPROVED',
+              spec: revisiData.spec,
+              os: revisiData.os || r.os,
+              sshUsername: revisiData.sshUsername || r.sshUsername,
+              adminNote: `Revisi: Spec changed to ${revisiData.spec}${revisiData.os ? ` / OS: ${revisiData.os}` : ''}${revisiData.sshUsername ? ` / SSH: ${revisiData.sshUsername}` : ''}. ${revisiNote ? `\nNote: ${revisiNote}` : ''}`,
+              reviewedAt: now,
+              reviewedBy: user.id,
+            }
+          : r
+      )
+    );
+    setModalType(null);
+    setRevisiData({ spec: '', os: '', sshUsername: '' });
+    setRevisiNote('');
+    flash('Request revised and auto-approved.', 'success');
+  };
+
   if (!request) {
     return (
       <div className="card">
@@ -104,7 +134,7 @@ function RequestDetailView() {
   const isApproved = request.status === 'APPROVED';
   const isDenied = request.status === 'DENIED';
 
-  /* ── VPN approved: show invitation details ── */
+  /* VPN approved: show invitation details */
   const renderVpnApprovedDetails = () => {
     if (!request.vpnInvitation) return null;
     return (
@@ -131,7 +161,7 @@ function RequestDetailView() {
     );
   };
 
-  /* ── VPN pending: show target system ── */
+  /* VPN pending: show target system */
   const renderVpnPendingDetails = () => (
     <div className="c-row">
       <div className="c-row__label">
@@ -144,7 +174,7 @@ function RequestDetailView() {
     </div>
   );
 
-  /* ── VM specs (pending / approved) ── */
+  /* VM specs (pending / approved) */
   const renderVmSpecs = () => {
     if (request.status === 'APPROVED' && generatedData) {
       return (
@@ -239,10 +269,8 @@ function RequestDetailView() {
         </div>
       )}
 
-      {/* ── Compact Split-Panel Layout ── */}
       <div className="detail-split">
-
-        {/* ── LEFT COLUMN: Requester & Justification ── */}
+        {/* LEFT COLUMN: Requester & Justification */}
         <div className="detail-split__left">
           {/* Requester Profile */}
           <div className="detail-panel">
@@ -280,34 +308,30 @@ function RequestDetailView() {
           </div>
         </div>
 
-        {/* ── RIGHT COLUMN: Technical Specs ── */}
+        {/* RIGHT COLUMN: Technical Specs */}
         <div className="detail-split__right">
           {request.type === 'VPN' && (
-            <>
-              <div className="detail-panel">
-                <div className="detail-panel__header">
-                  <Shield size={12} />
-                  VPN Configuration
-                </div>
-                <div className="detail-panel__body">
-                  {isApproved ? renderVpnApprovedDetails() : renderVpnPendingDetails()}
-                </div>
+            <div className="detail-panel">
+              <div className="detail-panel__header">
+                <Shield size={12} />
+                VPN Configuration
               </div>
-            </>
+              <div className="detail-panel__body">
+                {isApproved ? renderVpnApprovedDetails() : renderVpnPendingDetails()}
+              </div>
+            </div>
           )}
 
           {request.type === 'VM' && (
-            <>
-              <div className="detail-panel">
-                <div className="detail-panel__header">
-                  <Server size={12} />
-                  Hardware Specifications
-                </div>
-                <div className="detail-panel__body">
-                  {renderVmSpecs()}
-                </div>
+            <div className="detail-panel">
+              <div className="detail-panel__header">
+                <Server size={12} />
+                Hardware Specifications
               </div>
-            </>
+              <div className="detail-panel__body">
+                {renderVmSpecs()}
+              </div>
+            </div>
           )}
 
           {/* Review metadata */}
@@ -319,7 +343,7 @@ function RequestDetailView() {
               </div>
               <div className="detail-panel__body" style={{ padding: '10px 14px', fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--kb-text-muted)' }}>
                 {request.reviewedBy === user?.id ? 'Reviewed by: me' : `Reviewed by: admin (${request.reviewedBy})`}
-                {' · '}{request.reviewedAt ? fmt(request.reviewedAt) : '\u2014'}
+                {' \u00b7 '}{request.reviewedAt ? fmt(request.reviewedAt) : '\u2014'}
               </div>
             </div>
           )}
@@ -338,7 +362,7 @@ function RequestDetailView() {
         </div>
       </div>
 
-      {/* ── ACTION CONTROL ROW ── */}
+      {/* ACTION CONTROL ROW */}
       <div className="detail-actions">
         {isLocked && (
           <div className="detail-actions__locked">
@@ -362,6 +386,19 @@ function RequestDetailView() {
             >
               <X size={14} /> Deny
             </button>
+            {request.type === 'VM' && (
+              <button
+                className="btn btn--deny-detail"
+                style={{ backgroundColor: 'var(--kb-warning-bg)', color: 'var(--kb-warning)', borderColor: 'var(--kb-warning-border)' }}
+                onClick={() => {
+                  setRevisiData({ spec: request.spec || '', os: request.os || '', sshUsername: request.sshUsername || '' });
+                  setRevisiNote('');
+                  setModalType('revisi');
+                }}
+              >
+                <Pencil size={14} /> Revisi
+              </button>
+            )}
           </div>
         )}
 
@@ -380,7 +417,7 @@ function RequestDetailView() {
         )}
       </div>
 
-      {/* ── Approve Modal ── */}
+      {/* Approve Modal */}
       <Modal isOpen={modalType === 'approve'} onClose={() => setModalType(null)} title="Approve Request"
         footer={
           <>
@@ -406,7 +443,7 @@ function RequestDetailView() {
         )}
       </Modal>
 
-      {/* ── Deny Modal ── */}
+      {/* Deny Modal */}
       <Modal isOpen={modalType === 'deny'} onClose={() => setModalType(null)} title="Deny Request"
         footer={
           <>
@@ -421,6 +458,52 @@ function RequestDetailView() {
         <div className="form-group mt-md">
           <label className="form-label">Reason</label>
           <textarea className="form-textarea" placeholder="Reason for denial\u2026" value={denyNote} onChange={e => setDenyNote(e.target.value)} rows={3} />
+        </div>
+      </Modal>
+
+      {/* Revisi Modal */}
+      <Modal isOpen={modalType === 'revisi'} onClose={() => setModalType(null)} title="Revisi VM Request"
+        footer={
+          <>
+            <button className="btn btn--secondary" onClick={() => setModalType(null)}>Cancel</button>
+            <button className="btn btn--primary" onClick={handleRevisi} style={{ borderColor: 'var(--kb-warning)', color: 'var(--kb-warning)' }}>
+              <Pencil size={14} /> Save Revisi
+            </button>
+          </>
+        }
+      >
+        <p>Change specifications for request from <strong>{request.user.name}</strong> (<code className="text-mono text-sm">{request.id}</code>)</p>
+        <div className="form-group mt-md">
+          <label className="form-label" style={{ color: 'var(--kb-warning)' }}>Package / Specification</label>
+          <select className="form-select" value={revisiData.spec} onChange={e => setRevisiData(prev => ({ ...prev, spec: e.target.value }))}>
+            <option value="">Select specification...</option>
+            <option value="SMALL">SMALL - 1 vCPU / 1 GB RAM / 10 GB SSD</option>
+            <option value="MEDIUM">MEDIUM - 2 vCPU / 4 GB RAM / 20 GB SSD</option>
+            <option value="LARGE">LARGE - 4 vCPU / 8 GB RAM / 40 GB SSD</option>
+          </select>
+        </div>
+        <div className="form-group">
+          <label className="form-label">OS / Image</label>
+          <select className="form-select" value={revisiData.os} onChange={e => setRevisiData(prev => ({ ...prev, os: e.target.value }))}>
+            <option value="">Keep current ({request.os || 'None'})</option>
+            {OS_OPTIONS.map(os => (
+              <option key={os} value={os}>{os}</option>
+            ))}
+          </select>
+        </div>
+        <div className="form-group">
+          <label className="form-label">SSH Username</label>
+          <input className="form-input" value={revisiData.sshUsername} onChange={e => setRevisiData(prev => ({ ...prev, sshUsername: e.target.value }))} placeholder="Leave empty to keep current" />
+        </div>
+        <div className="form-group">
+          <label className="form-label">Revisi Note (optional)</label>
+          <textarea className="form-textarea" placeholder="Example: User requested LARGE but only for a simple college assignment, revised to MEDIUM" value={revisiNote} onChange={e => setRevisiNote(e.target.value)} rows={3} />
+        </div>
+        <div className="alert alert--warning mt-md">
+          <span className="alert__icon"><Info size={16} /></span>
+          <div className="alert__content">
+            <strong>Revisi will auto-approve this request.</strong> After revisi, the request status changes to APPROVED and the user receives the new specifications.
+          </div>
         </div>
       </Modal>
     </>

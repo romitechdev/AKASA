@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Server, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { FileText, Clock, CheckCircle, XCircle, Users, Check, X, Shield, Server } from 'lucide-react';
+import { FileText, Clock, CheckCircle, XCircle, Users, Server as ServerIcon } from 'lucide-react';
 import { mockUsers, mockRequests } from '../../data/mockData';
 import { useAuth } from '../../contexts/AuthContext';
 import StatusBadge from '../../components/StatusBadge';
@@ -19,6 +19,7 @@ function AdminDashboard() {
   const [denyNote, setDenyNote] = useState('');
 
   const pending = requests.filter(r => r.status === 'PENDING');
+
   const stats = [
     { label: 'Total Requests', value: requests.length, icon: FileText, v: 'primary' },
     { label: 'Pending', value: pending.length, icon: Clock, v: 'warning' },
@@ -46,8 +47,8 @@ function AdminDashboard() {
       <div className="page-header">
         <div className="page-header__content">
           <h1 className="page-header__title">Admin Dashboard</h1>
-           <p className="page-header__description m-0">
-                <TypingEffect text= "Overview of requests and users" speed={40} />
+          <p className="page-header__description m-0">
+            <TypingEffect text="Overview of requests and users" speed={40} />
           </p>
         </div>
       </div>
@@ -67,18 +68,19 @@ function AdminDashboard() {
       <div className="card">
         <div className="card__header">
           <span className="card__title">Pending Requests</span>
-           <Link to="/admin/requests" 
+          <Link to="/admin/requests"
             className="btn btn--link fs-6 d-inline-flex align-items-center text-decoration-none"
             onMouseEnter={() => setHoverViewAll(true)}
-            onMouseLeave={() => setHoverViewAll(false)}>  View all 
-         <ArrowRight  
-            size={12} 
-            className="d-inline-block align-middle" 
-            style={{
-            transition: 'transform 0.2s ease-in-out',
-            transform: hoverViewAll ? 'translateX(3px)' : 'translateX(0)'
-             }}
-          />  
+            onMouseLeave={() => setHoverViewAll(false)}>
+            View all
+            <ArrowRight
+              size={12}
+              className="d-inline-block align-middle"
+              style={{
+                transition: 'transform 0.2s ease-in-out',
+                transform: hoverViewAll ? 'translateX(3px)' : 'translateX(0)'
+              }}
+            />
           </Link>
         </div>
 
@@ -102,10 +104,10 @@ function AdminDashboard() {
                   pending.map(req => (
                     <tr key={req.id}>
                       <td>
-                    <Link to={`/admin/requests/${req.id}`} style={{ color: 'var(--kb-blue)', textDecoration: 'none' }}>
-                      <code className="text-mono text-sm" style={{ color: 'var(--kb-blue)' }}>{req.id}</code>
-                    </Link>
-                  </td>
+                        <Link to={`/admin/requests/${req.id}`} style={{ color: 'var(--kb-blue)', textDecoration: 'none' }}>
+                          <code className="text-mono text-sm" style={{ color: 'var(--kb-blue)' }}>{req.id}</code>
+                        </Link>
+                      </td>
                       <td>
                         <div className="user-info">
                           <div className="user-info__avatar">{req.user.name.charAt(0)}</div>
@@ -126,10 +128,10 @@ function AdminDashboard() {
                       <td>
                         <div className="data-table__actions">
                           <button className="btn btn--approve btn--sm" onClick={() => { setSelected(req); setModalType('approve'); }}>
-                            <Check size={14} /> Approve
+                            <CheckCircle size={14} /> Approve
                           </button>
                           <button className="btn btn--deny btn--sm" onClick={() => { setSelected(req); setDenyNote(''); setModalType('deny'); }}>
-                            <X size={14} /> Deny
+                            <XCircle size={14} /> Deny
                           </button>
                         </div>
                       </td>
@@ -143,12 +145,12 @@ function AdminDashboard() {
       </div>
 
       <Modal isOpen={modalType === 'approve'} onClose={close} title="Approve Request"
-        footer={<><button className="btn btn--secondary" onClick={close}>Cancel</button><button className="btn btn--primary" onClick={approve}><Check size={14} /> Approve</button></>}>
-        <p>Approve VPN request from <strong>{selected?.user.name}</strong>?</p>
+        footer={<><button className="btn btn--secondary" onClick={close}>Cancel</button><button className="btn btn--primary" onClick={approve}><CheckCircle size={14} /> Approve</button></>}>
+        <p>Approve {selected?.type} request from <strong>{selected?.user.name}</strong>?</p>
       </Modal>
 
       <Modal isOpen={modalType === 'deny'} onClose={close} title="Deny Request"
-        footer={<><button className="btn btn--secondary" onClick={close}>Cancel</button><button className="btn btn--danger" onClick={deny}><X size={14} /> Deny</button></>}>
+        footer={<><button className="btn btn--secondary" onClick={close}>Cancel</button><button className="btn btn--danger" onClick={deny}><XCircle size={14} /> Deny</button></>}>
         <p>Deny request from <strong>{selected?.user.name}</strong>?</p>
         <div className="form-group mt-md">
           <label className="form-label">Reason</label>

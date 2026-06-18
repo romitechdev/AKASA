@@ -8,6 +8,8 @@ import VpnNewRequest from './pages/VpnNewRequest'
 import VmRequestPage from './pages/VmRequestPage'
 import VmNewRequest from './pages/VmNewRequest'
 import VmExtendRequest from './pages/VmExtendRequest'
+import VmDetailPage from './pages/VmDetailPage'
+import AdminVmControlPage from './pages/AdminVmControlPage'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import PendingRequests from './pages/admin/PendingRequests'
 import RequestDetailView from './pages/admin/RequestDetailView'
@@ -55,6 +57,15 @@ export default function App() {
         <Route path="/vm" element={<VmRequestPage />} />
         <Route path="/vm/new" element={<VmNewRequest />} />
         <Route path="/vm/extend/:id" element={<VmExtendRequest />} />
+        <Route path="/vm/:id" element={<VmDetailPage />} />
+        <Route
+          path="/admin/vm/:id"
+          element={
+            <ProtectedRoute adminOnly>
+              <AdminVmControlPage />
+            </ProtectedRoute>
+          }
+        />
 
         {/* Audit Logs Route */}
         <Route
