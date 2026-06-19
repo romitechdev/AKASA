@@ -174,7 +174,11 @@ function VpnRequestsPage() {
                 <tbody>
                   {requests.map(req => (
                     <tr key={req.id}>
-                      <td><code className="text-mono text-sm">{req.id}</code></td>
+                      <td>
+                        <Link to={`/vpn/${req.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                          <code className="text-mono text-sm" style={{ cursor: 'pointer' }}>{req.id}</code>
+                        </Link>
+                      </td>
                       <td><StatusBadge status={req.status} /></td>
                       <td className="data-table__reason"><div className="data-table__reason-text">{req.reason}</div></td>
                       <td className="timestamp">{fmt(req.createdAt)}</td>

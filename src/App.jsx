@@ -5,6 +5,7 @@ import LoginPage from './pages/LoginPage'
 import Dashboard from './pages/Dashboard'
 import VpnRequestsPage from './pages/VpnRequestsPage'
 import VpnNewRequest from './pages/VpnNewRequest'
+import VpnDetailPage from './pages/VpnDetailPage'
 import VmRequestPage from './pages/VmRequestPage'
 import VmNewRequest from './pages/VmNewRequest'
 import VmExtendRequest from './pages/VmExtendRequest'
@@ -52,6 +53,7 @@ export default function App() {
         {/* VPN Routes */}
         <Route path="/vpn" element={<VpnRequestsPage />} />
         <Route path="/vpn/new" element={<VpnNewRequest />} />
+        <Route path="/vpn/:id" element={<VpnDetailPage />} />
 
         {/* VM Routes */}
         <Route path="/vm" element={<VmRequestPage />} />
