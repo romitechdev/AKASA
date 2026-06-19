@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Server, HardDrive, User, Info, CheckCircle, XCircle, Clock, ShieldAlert, Shield, PowerOff, BookOpen, AlertTriangle, Wifi, FileText, Play, Square, RotateCcw, Lock, Trash2, Download, Power, Edit3, Trash } from 'lucide-react';
-import { mockVmInstances, mockRequests } from '../data/mockData';
-import { useAuth } from '../contexts/AuthContext';
+import { mockVmInstances, mockRequests } from '../../data/mockData';
+import { useAuth } from '../../contexts/AuthContext';
 
 const fmt = (d) =>
   new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });

@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Shield, Server, Clock, User, Info, Lock, Check, X, Key, HardDrive, Pencil, Mail, Hash, Calendar, FileText, Tag, Eye, Terminal, Network, Globe, Monitor } from 'lucide-react';
-import { mockRequests } from '../data/mockData';
-import { useAuth } from '../contexts/AuthContext';
-import Modal from '../components/Modal';
-import RoleBadge from '../components/RoleBadge';
-import StatusBadge from '../components/StatusBadge';
+import { mockRequests } from '../../data/mockData';
+import { useAuth } from '../../contexts/AuthContext';
+import Modal from '../../components/Modal';
+import RoleBadge from '../../components/RoleBadge';
+import StatusBadge from '../../components/StatusBadge';
 
 const fmt = (d) =>
   new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -363,6 +363,14 @@ function VpnDetailPage() {
                     <span className="requester-details__label">Last Login</span>
                     <span className="requester-details__value" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
                       {vpn?.lastLogin ? fmt(vpn.lastLogin) : 'Never'}
+                    </span>
+                  </div>
+                  <div className="requester-details__row">
+                    <span className="requester-details__label">Status</span>
+                    <span className="requester-details__value">
+                      <span className={`badge ${isBlocked ? 'badge--denied' : 'badge--approved'}`}>
+                        {isBlocked ? 'Blocked' : 'Active'}
+                      </span>
                     </span>
                   </div>
                 </div>

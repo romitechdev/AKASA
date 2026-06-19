@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Server, Power, PowerOff, RotateCcw, HardDrive, User, Info, ShieldAlert, CheckCircle, Clock, Eye, Trash2, XCircle, AlertTriangle } from 'lucide-react';
-import { mockVmInstances, mockRequests } from '../data/mockData';
-import { useAuth } from '../contexts/AuthContext';
-import Modal from '../components/Modal';
+import { mockVmInstances, mockRequests } from '../../data/mockData';
+import { useAuth } from '../../contexts/AuthContext';
+import Modal from '../../components/Modal';
 
 const fmt = (d) =>
   new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });

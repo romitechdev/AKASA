@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Server, PowerOff, ShieldAlert, Clock } from 'lucide-react';
-import { mockVmInstances, mockRequests } from '../data/mockData';
-import TypingEffect from '../components/effect';
-import { useAuth } from '../contexts/AuthContext';
+import { mockVmInstances, mockRequests } from '../../data/mockData';
+import TypingEffect from '../../components/effect';
+import { useAuth } from '../../contexts/AuthContext';
 
 function VmRequestPage() {
   const { user, isAdmin } = useAuth();

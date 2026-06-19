@@ -1,10 +1,10 @@
 import { useState } from 'react'; 
 import { Link } from 'react-router-dom';
 import { FileText, CheckCircle, Clock, XCircle, Shield, Server, ArrowRight } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
-import { mockRequests } from '../data/mockData';
-import StatusBadge from '../components/StatusBadge';
-import TypingEffect from '../components/effect';
+import { useAuth } from '../../contexts/AuthContext';
+import { mockRequests } from '../../data/mockData';
+import StatusBadge from '../../components/StatusBadge';
+import TypingEffect from '../../components/effect';
 
 export default function Dashboard() {
   const { user, isAdmin } = useAuth();

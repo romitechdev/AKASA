@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { Cloud, Shield, Server, ClipboardList } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../../contexts/AuthContext';
 
 function GoogleIcon() {
   return (

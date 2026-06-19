@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, Plus, Copy, Check, ExternalLink, Clock, CheckCircle, XCircle, Key } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
-import { mockRequests } from '../data/mockData';
-import StatusBadge from '../components/StatusBadge';
-import TypingEffect from '../components/effect';
+import { useAuth } from '../../contexts/AuthContext';
+import { mockRequests } from '../../data/mockData';
+import StatusBadge from '../../components/StatusBadge';
+import TypingEffect from '../../components/effect';
 
 function VpnRequestsPage() {
   const { user, isAdmin } = useAuth();

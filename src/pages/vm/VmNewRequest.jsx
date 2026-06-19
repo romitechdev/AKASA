@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle } from 'lucide-react';
-import { mockVmInstances, mockRequests } from '../data/mockData';
-import TypingEffect from '../components/effect';
+import { mockVmInstances, mockRequests } from '../../data/mockData';
+import TypingEffect from '../../components/effect';
 
 const PACKAGE_OPTIONS = [
   {

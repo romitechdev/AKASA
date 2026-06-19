@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CheckCircle, AlertCircle } from 'lucide-react';
-import { mockVmInstances } from '../data/mockData';
+import { mockVmInstances } from '../../data/mockData';
 
 function VmExtendRequest() {
   const navigate = useNavigate();
