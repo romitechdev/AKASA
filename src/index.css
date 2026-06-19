@@ -267,7 +267,13 @@ h1, h2, h3, h4 {
 
 /* Compact content when detail view is active */
 .app-content:has(.detail-split) {
-  padding: 8px 32px 16px 32px;
+  padding: 8px 32px 4px 32px;
+  max-height: calc(100vh - 52px);
+  overflow: hidden;
+}
+
+.detail-split {
+  overflow: visible;
 }
 
 /* ── Breadcrumbs ────────────────────────────────────────────── */
@@ -872,6 +878,14 @@ input[readonly] {
   display: flex; align-items: center; justify-content: space-between;
 }
 .modal__title { font-size: 1.1rem; font-weight: 600; }
+
+.modal--revise .modal__header {
+  border-bottom: 2px solid var(--kb-blue);
+}
+
+.modal--revise .modal__title {
+  color: var(--kb-accent);
+}
 .modal__body { padding: 24px; font-size: 0.95rem; color: var(--kb-text-primary); }
 .modal__footer {
   padding: 16px 24px;
@@ -1301,6 +1315,10 @@ input[readonly] {
   padding: 10px 14px;
 }
 
+.detail-panel {
+  flex-shrink: 0;
+}
+
 /* Compact data rows inside panels */
 .c-row {
   margin-bottom: 8px;
@@ -1346,6 +1364,164 @@ input[readonly] {
   font-size: 0.7rem;
   color: var(--kb-text-muted);
   line-height: 1.4;
+}
+
+/* ── Detail Section Title ──────────────────────────────────── */
+.detail-section__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kb-text-secondary);
+  margin: 12px 0 8px 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--kb-border);
+}
+
+.detail-section__title:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* ── Request Header Bar ────────────────────────────────────── */
+.request-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--kb-border);
+  background: var(--kb-surface-muted);
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+
+.request-header__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.request-header__id {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--kb-text-primary);
+}
+
+.request-header__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── Requester Details Expanded ────────────────────────────── */
+.requester-details {
+  padding: 10px 14px;
+}
+
+.requester-details__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--kb-border);
+  font-size: 0.82rem;
+}
+
+.requester-details__row:last-child {
+  border-bottom: none;
+}
+
+.requester-details__label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--kb-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.requester-details__value {
+  font-size: 0.82rem;
+  color: var(--kb-text-primary);
+  text-align: right;
+  word-break: break-all;
+}
+
+/* ── Timeline / Activity ───────────────────────────────────── */
+.timeline {
+  padding: 10px 14px;
+}
+
+.timeline__item {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 12px;
+  position: relative;
+}
+
+.timeline__item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 18px;
+  bottom: 0;
+  width: 1px;
+  background: var(--kb-border);
+}
+
+.timeline__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  border: 2px solid var(--kb-border);
+  background: var(--kb-surface);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.timeline__dot--success { border-color: var(--kb-success); background: var(--kb-success-bg); }
+.timeline__dot--warning { border-color: var(--kb-warning); background: var(--kb-warning-bg); }
+.timeline__dot--error { border-color: var(--kb-error); background: var(--kb-error-bg); }
+.timeline__dot--info { border-color: var(--kb-blue); background: var(--kb-blue-light); }
+
+.timeline__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.timeline__event {
+  font-size: 0.82rem;
+  color: var(--kb-text-primary);
+  line-height: 1.4;
+}
+
+.timeline__event strong {
+  font-weight: 600;
+}
+
+.timeline__time {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--kb-text-muted);
+  margin-top: 2px;
+}
+
+/* ── VPN Network Details ───────────────────────────────────── */
+.vpn-network-details {
+  padding: 10px 14px;
 }
 
 /* ── Action Control Row (compact, integrated at bottom) ── */

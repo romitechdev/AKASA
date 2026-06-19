@@ -134,8 +134,8 @@ function VmRequestPage() {
                     return (
                       <tr key={req.id}>
                         <td>
-                          <Link to={`/admin/vm/${req.id}`}>
-                            <code className="text-mono text-sm">{req.id}</code>
+                          <Link to={`/vm/${vm?.id || req.id}`}>
+                            <code className="text-mono text-sm">{vm?.id || req.id}</code>
                           </Link>
                         </td>
                         {!isAdmin && (
